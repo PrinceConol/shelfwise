@@ -40,8 +40,8 @@ biz_tx:()=>{const T={sale:'Sale',in:'Stock in',loss:'Loss / damage'};return `<fo
 function syncTx(){const s=$('#txItem');if(!s)return;const i=biz().items.find(x=>x.id==s.value),t=$('#txType').value,p=$('#txPrice');p.disabled=t==='loss';p.placeholder=t==='in'?'Unit cost':'Unit price';p.value=!i||t==='loss'?'':(t==='sale'?i.price:i.cost)}
 function view(){$('#view').innerHTML=(V[D.mode+'_'+tab]||(()=>''))();syncTx()}
 function shell(){
- if(!D.mode){$('#app').innerHTML=`<h1>ShelfWise</h1><p class="mut">Choose your system. Switch any time; each mode keeps its own data.</p><div class="list"><button class="card pick" data-mode="lib">📚 Library<br><small>Books, members, borrowing, returns, overdue fines</small></button><button class="card pick" data-mode="biz">🏪 Small business<br><small>Products, stock in, sales, low-stock alerts, profit</small></button></div>`;return}
- $('#app').innerHTML=`<div class="top"><h1>${D.mode==='lib'?'📚 ShelfWise Library':'🏪 ShelfWise Business'}</h1><button class="alt" data-act="switch">Switch mode</button></div><div class="tabs">${TABS[D.mode].map(([k,n])=>`<button data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('')}</div><div id="view"></div>`;view()}
+ if(!D.mode){$('#app').innerHTML=`<h1><img class="logo" src="logo.png" alt="">ShelfWise</h1><p class="mut">Choose your system. Switch any time; each mode keeps its own data.</p><div class="list"><button class="card pick" data-mode="lib">📚 Library<br><small>Books, members, borrowing, returns, overdue fines</small></button><button class="card pick" data-mode="biz">🏪 Small business<br><small>Products, stock in, sales, low-stock alerts, profit</small></button></div>`;return}
+ $('#app').innerHTML=`<div class="top"><h1><img class="logo" src="logo.png" alt="">${D.mode==='lib'?'ShelfWise Library':'ShelfWise Business'}</h1><button class="alt" data-act="switch">Switch mode</button></div><div class="tabs">${TABS[D.mode].map(([k,n])=>`<button data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('')}</div><div id="view"></div>`;view()}
 /* actions */
 const done=()=>{save();view()};
 const ACT={
