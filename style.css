@@ -45,3 +45,4 @@ tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:rgba(99,102,241
 .pick small{display:block;font-size:.88rem;font-weight:400}
 #acct{justify-content:flex-end;margin-bottom:0}#acct:empty{display:none}
 @media(max-width:600px){.wrap{padding:14px 12px 40px}h1{font-size:1.4rem}.tabs{display:flex;border-radius:16px}.tabs button{flex:1}th,td{padding:10px 8px}}
+.logo{height:1.4em;width:1.4em;vertical-align:-.3em;margin-right:8px}
