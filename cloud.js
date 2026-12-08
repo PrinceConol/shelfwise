@@ -6,13 +6,17 @@ const auth=firebase.auth(),db=firebase.firestore();
 let ref=null,unsub=null,timer=null,last='';
 const blank=()=>({mode:null,cur:'₱',lib:{items:[],people:[],loans:[],fine:5},biz:{items:[],tx:[]}});
 function loginUI(msg){
- $('#app').innerHTML=`<h1><img class="logo" src="logo.png" alt="">Welcome to ShelfWise</h1><p class="mut">Your data syncs across every device you sign in on.</p><div class="card" style="max-width:360px;display:grid;gap:8px"><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><button id="in">Sign in</button><button class="alt" id="up">Create account</button><small class="over">${esc(msg||'')}</small></div>`;
- const go=fn=>()=>fn($('#em').value.trim(),$('#pw').value).catch(e=>loginUI(e.message));
- $('#in').onclick=go((e,p)=>auth.signInWithEmailAndPassword(e,p));
- $('#up').onclick=go((e,p)=>auth.createUserWithEmailAndPassword(e,p));
+ $('#app').innerHTML=`<h1>Welcome to ShelfWise</h1><p class="mut">Your data syncs across every device you sign in on.</p><div class="card" style="max-width:360px;display:grid;gap:8px"><button id="gg">Continue with Google</button><small class="over">${esc(msg||'')}</small></div>`;
+ $('#gg').onclick=()=>{
+  const provider=new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider).catch(e=>{
+   if(e.code==='auth/popup-blocked')return auth.signInWithRedirect(provider);
+   loginUI(e.message);
+  });
+ };
 }
 function acct(u){
- $('#acct').innerHTML=u?`<small class="mut">☁️ ${esc(u.email)} · synced</small><button class="alt" id="out">Sign out</button>`:'';
+ $('#acct').innerHTML=u?`<small class="mut">☁️ ${esc(u.email||u.displayName||'Signed in')} · synced</small><button class="alt" id="out">Sign out</button>`:'';
  if(u)$('#out').onclick=()=>{if(confirm('Sign out? Data is cleared from this device but stays safe in your account.'))auth.signOut()};
 }
 function push(){const raw=JSON.stringify(D);last=raw;ref.set({data:raw,updated:firebase.firestore.FieldValue.serverTimestamp()}).catch(e=>alert('Sync failed: '+e.message))}
