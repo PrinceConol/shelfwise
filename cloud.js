@@ -6,7 +6,7 @@ const auth=firebase.auth(),db=firebase.firestore();
 let ref=null,unsub=null,timer=null,last='';
 const blank=()=>({mode:null,cur:'₱',lib:{items:[],people:[],loans:[],fine:5},biz:{items:[],tx:[]}});
 function loginUI(msg){
- $('#app').innerHTML=`<h1>Welcome to ShelfWise</h1><p class="mut">Your data syncs across every device you sign in on.</p><div class="card" style="max-width:360px;display:grid;gap:8px"><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><button id="in">Sign in</button><button class="alt" id="up">Create account</button><small class="over">${esc(msg||'')}</small></div>`;
+ $('#app').innerHTML=`<h1><img class="logo" src="logo.png" alt="">Welcome to ShelfWise</h1><p class="mut">Your data syncs across every device you sign in on.</p><div class="card" style="max-width:360px;display:grid;gap:8px"><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><button id="in">Sign in</button><button class="alt" id="up">Create account</button><small class="over">${esc(msg||'')}</small></div>`;
  const go=fn=>()=>fn($('#em').value.trim(),$('#pw').value).catch(e=>loginUI(e.message));
  $('#in').onclick=go((e,p)=>auth.signInWithEmailAndPassword(e,p));
  $('#up').onclick=go((e,p)=>auth.createUserWithEmailAndPassword(e,p));
